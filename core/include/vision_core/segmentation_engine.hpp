@@ -20,8 +20,8 @@ class SegmentationEngine {
   SegmentationEngine(const SegmentationEngine&) = delete;
   SegmentationEngine& operator=(const SegmentationEngine&) = delete;
 
-  SegmentationEngine(const SegmentationEngine&&) = delete;
-  SegmentationEngine& operator=(const SegmentationEngine&&) = delete;
+  SegmentationEngine(SegmentationEngine&&);
+  SegmentationEngine& operator=(SegmentationEngine&&);
 
  private:
   std::string model_path_;
