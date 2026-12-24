@@ -1,14 +1,9 @@
 #pragma once
 
-//
-
+#include <memory>
 #include <string>
 
-//
-
 #include "types.hpp"
-
-//
 
 namespace vision::core {
 
@@ -20,11 +15,12 @@ class SegmentationEngine {
   SegmentationEngine(const SegmentationEngine&) = delete;
   SegmentationEngine& operator=(const SegmentationEngine&) = delete;
 
-  SegmentationEngine(SegmentationEngine&&);
-  SegmentationEngine& operator=(SegmentationEngine&&);
+  SegmentationEngine(SegmentationEngine&&) = default;
+  SegmentationEngine& operator=(SegmentationEngine&&) = default;
 
  private:
-  std::string model_path_;
+  struct Impl;
+  std::unique_ptr<Impl> impl_;
 };
 
 }  // namespace vision::core

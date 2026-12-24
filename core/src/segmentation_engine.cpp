@@ -2,8 +2,14 @@
 
 namespace vision::core {
 
+struct Impl {
+  explicit Impl(const std::string& model_path) {
+
+  }
+};
+
 SegmentationEngine::SegmentationEngine(const std::string& model_path)
-    : model_path_(model_path) {}
+    : impl_(std::make_unique<Impl>(model_path)) {}
 
 SegmentationEngine::~SegmentationEngine() = default;
 
