@@ -8,6 +8,8 @@
 #include "litert/cc/litert_macros.h"
 #include "litert/cc/litert_options.h"
 #include "litert/cc/litert_tensor_buffer.h"
+#include "pipeline/postprocessor.hpp"
+#include "pipeline/preprocessor.hpp"
 
 namespace vision::core {
 
@@ -37,10 +39,30 @@ struct SegmentationEngine::Impl {
   }
 
   //
-  litert::Expected<void> RunPipeline(const ImageView& input, SegmentationMask& output) {
+  litert::Expected<void> RunPipeline(const ImageView& input,
+                                     SegmentationMask& output) {
     if (!input.data || input.width <= 0 || input.height <= 0) {
       return litert::Unexpected(litert::Status::kErrorInvalidArgument);
     }
+    if (input_buffers.empty() || output_buffers.empty()) {
+      return litert::Unexpected(litert::Status::kErrorRuntimeFailure);
+    }
+
+    // 1.
+    {
+      LITERT_ASSIGN_OR_RETURN(
+          auto in_lock,
+          litert::TensorBufferScopedLock::Create<float>(
+              input_buffers[0], litert::TensorBuffer::LockMode::kWrite));
+
+      if (!pipeline::Preprocess()) {
+        return litert::Unexpected(litert::Status::kErrorRuntimeFailure);
+      }
+    }
+
+    // 2.
+    LITERT_RETURN_IF_ERROR(compiled_model.Run(input_buffers, output_buffers));
+
     return {};
   }
 };
@@ -62,7 +84,8 @@ std::unique_ptr<SegmentationEngine> SegmentationEngine::Create(
 }
 
 //
-bool SegmentationEngine::Process(const ImageView& input, SegmentationMask& output) {
+bool SegmentationEngine::Process(const ImageView& input,
+                                 SegmentationMask& output) {
   auto res = impl_->RunPipeline(input, output);
   if (!res) {
     return false;

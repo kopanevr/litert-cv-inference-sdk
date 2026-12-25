@@ -11,6 +11,10 @@ struct ImageView {
   int channels = 0;
 };
 
-struct SegmentationMask {};
+struct SegmentationMask {
+  int width = 0;
+  int height = 0;
+
+};
 
 }  // namespace vision::core
