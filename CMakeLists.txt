@@ -7,7 +7,6 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_subdirectory(${CMAKE_SOURCE_DIR}/core)
 
 configure_file(
-    "${CMAKE_CURRENT_SOURCE_DIR}/core/include/vision_core/version.hpp.in"
-    "${CMAKE_CURRENT_BINARY_DIR}/generated/core/vision_core/include/version.hpp"
-    @ONLY
-)
+  "${CMAKE_CURRENT_SOURCE_DIR}/core/include/vision_core/version.hpp.in"
+  "${CMAKE_CURRENT_BINARY_DIR}/generated/core/vision_core/include/version.hpp"
+  @ONLY)

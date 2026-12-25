@@ -9,17 +9,20 @@ namespace vision::core {
 
 class SegmentationEngine {
  public:
-  explicit SegmentationEngine(const std::string& model_path);
+  static std::unique_ptr<SegmentationEngine> Create(const std::string& model_path);
+
   ~SegmentationEngine();
 
   SegmentationEngine(const SegmentationEngine&) = delete;
   SegmentationEngine& operator=(const SegmentationEngine&) = delete;
 
-  SegmentationEngine(SegmentationEngine&&) = default;
-  SegmentationEngine& operator=(SegmentationEngine&&) = default;
+  SegmentationEngine(SegmentationEngine&&);
+  SegmentationEngine& operator=(SegmentationEngine&&);
 
  private:
   struct Impl;
+  explicit SegmentationEngine(std::unique_ptr<Impl> impl);
+  
   std::unique_ptr<Impl> impl_;
 };
 
