@@ -2,6 +2,7 @@
 
 namespace vision::core::pipeline {
 
-bool Preprocess();
+//
+bool Postprocess();
 
 }  // namespace vision::core::pipeline

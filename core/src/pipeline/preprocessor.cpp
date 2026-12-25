@@ -3,6 +3,6 @@
 namespace vision::core::pipeline {
 
 //
-bool Preprocess() { return true; }
+bool Preprocess(const ImageView& input, float* dst_tensor) { return true; }
 
 }  // namespace vision::core::pipeline

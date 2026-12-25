@@ -55,7 +55,7 @@ struct SegmentationEngine::Impl {
           litert::TensorBufferScopedLock::Create<float>(
               input_buffers[0], litert::TensorBuffer::LockMode::kWrite));
 
-      if (!pipeline::Preprocess()) {
+      if (!pipeline::Preprocess(input, in_lock.second)) {
         return litert::Unexpected(litert::Status::kErrorRuntimeFailure);
       }
     }
