@@ -17,11 +17,5 @@ target_include_directories(cv_inference_core
     "${LITERT_SDK_BUILD_DIR}"
     "${CMAKE_BINARY_DIR}/include")
 
-# find_library(LITERT_LIB
-#   NAMES LiteRt
-#   PATHS "${LITERT_CC_SDK_DIR}"
-#   NO_DEFAULT_PATH # Искать строго в указанной папке, игнорируя системные каталоги (/usr/lib и др.)
-#   REQUIRED)
-
 target_link_libraries(cv_inference_core PRIVATE
   litert_cc_api)

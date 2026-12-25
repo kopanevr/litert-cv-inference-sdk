@@ -35,6 +35,14 @@ struct SegmentationEngine::Impl {
                                           std::move(inputs),
                                           std::move(outputs)});
   }
+
+  //
+  litert::Expected<void> RunPipeline(const ImageView& input, SegmentationMask& output) {
+    if (!input.data || input.width <= 0 || input.height <= 0) {
+      return litert::Unexpected(litert::Status::kErrorInvalidArgument);
+    }
+    return {};
+  }
 };
 
 //
@@ -51,6 +59,15 @@ std::unique_ptr<SegmentationEngine> SegmentationEngine::Create(
 
   return std::unique_ptr<SegmentationEngine>(
       new SegmentationEngine(std::move(*impl_res)));
+}
+
+//
+bool SegmentationEngine::Process(const ImageView& input, SegmentationMask& output) {
+  auto res = impl_->RunPipeline(input, output);
+  if (!res) {
+    return false;
+  }
+  return true;
 }
 
 SegmentationEngine::~SegmentationEngine() = default;

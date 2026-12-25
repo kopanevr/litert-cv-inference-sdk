@@ -19,6 +19,8 @@ class SegmentationEngine {
   SegmentationEngine(SegmentationEngine&&);
   SegmentationEngine& operator=(SegmentationEngine&&);
 
+  bool Process(const ImageView& input, SegmentationMask& output);
+
  private:
   struct Impl;
   explicit SegmentationEngine(std::unique_ptr<Impl> impl);
