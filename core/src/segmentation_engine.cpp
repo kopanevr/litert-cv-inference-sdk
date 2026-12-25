@@ -55,13 +55,40 @@ struct SegmentationEngine::Impl {
           litert::TensorBufferScopedLock::Create<float>(
               input_buffers[0], litert::TensorBuffer::LockMode::kWrite));
 
-      if (!pipeline::Preprocess(input, in_lock.second)) {
+      TensorView<float> input_view{
+        .data = in_lock.second,
+        .width = 0,
+        .height = 0,
+        .channels = 0
+      };
+
+      if (!pipeline::Preprocess(input, input_view)) {
         return litert::Unexpected(litert::Status::kErrorRuntimeFailure);
       }
     }
 
     // 2.
     LITERT_RETURN_IF_ERROR(compiled_model.Run(input_buffers, output_buffers));
+
+    // 3.
+    std::vector<SegmentationMask> masks;
+    {
+      LITERT_ASSIGN_OR_RETURN(
+          auto out_lock,
+          litert::TensorBufferScopedLock::Create<float>(
+              output_buffers[0], litert::TensorBuffer::LockMode::kRead));
+
+      TensorView<const float> output_view{
+        .data = out_lock.second,
+        .width = 0,
+        .height = 0,
+        .channels = 0
+      };
+
+      if (!pipeline::Postprocess(output_view, masks)) {
+        return litert::Unexpected(litert::Status::kErrorRuntimeFailure);
+      }
+    }
 
     return {};
   }
