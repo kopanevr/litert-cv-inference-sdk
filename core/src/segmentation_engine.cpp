@@ -17,7 +17,8 @@ struct Impl {
   std::vector<TensorBuffer> input_buffers;
   std::vector<TensorBuffer> output_buffers;
 
-  static litert::Expected<Impl> InitEnvironment() {
+  //
+  static litert::Expected<Impl> Create() {
     LITERT_ASSIGN_OR_RETURN(auto env, litert::Environment::Create({}));
 
     LITERT_ASSIGN_OR_RETURN(auto options, litert::Options::Create());
@@ -34,12 +35,20 @@ struct Impl {
   }
 };
 
-// 
+//
 SegmentationEngine::SegmentationEngine(std::unique_ptr<Impl> impl)
     : impl_(std::move(impl)) {}
 
-std::unique_ptr<SegmentationEngine> SegmentationEngine::Create(const std::string& model_path) {
-  return std::unique_ptr<SegmentationEngine>();
+//
+std::unique_ptr<SegmentationEngine> SegmentationEngine::Create(
+    const std::string& model_path) {
+  auto impl_res = Impl::Create();
+  if (!impl_res) {
+    return nullptr;
+  }
+
+  return std::unique_ptr<SegmentationEngine>(
+      new SegmentationEngine(std::move(*impl_res)));
 }
 
 SegmentationEngine::~SegmentationEngine() = default;
