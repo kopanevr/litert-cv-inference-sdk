@@ -11,7 +11,7 @@ target_include_directories(cv_inference_core
         "${CMAKE_CURRENT_SOURCE_DIR}/include"
     PRIVATE
         "${CMAKE_CURRENT_SOURCE_DIR}/src"
-        "${LITERT_CC_SDK_DIR}/include"
+        "${LITERT_CC_SDK_DIR}"
 )
 
 find_library(LITERT_LIB
