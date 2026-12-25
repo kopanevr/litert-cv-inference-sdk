@@ -56,11 +56,7 @@ struct SegmentationEngine::Impl {
               input_buffers[0], litert::TensorBuffer::LockMode::kWrite));
 
       TensorView<float> input_view{
-        .data = in_lock.second,
-        .width = 0,
-        .height = 0,
-        .channels = 0
-      };
+          .data = in_lock.second, .height = 0, .width = 0, .channels = 0};
 
       if (!pipeline::Preprocess(input, input_view)) {
         return litert::Unexpected(litert::Status::kErrorRuntimeFailure);
@@ -70,20 +66,24 @@ struct SegmentationEngine::Impl {
     // 2.
     LITERT_RETURN_IF_ERROR(compiled_model.Run(input_buffers, output_buffers));
 
-    // 3.
+    LITERT_ASSIGN_OR_RETURN(const auto out_type,
+                            output_buffers[0].TensorType());
+    const auto& dims = out_type.Layout().Dimensions();
+
     std::vector<SegmentationMask> masks;
+
+    // 3.
     {
       LITERT_ASSIGN_OR_RETURN(
           auto out_lock,
           litert::TensorBufferScopedLock::Create<float>(
               output_buffers[0], litert::TensorBuffer::LockMode::kRead));
 
-      TensorView<const float> output_view{
-        .data = out_lock.second,
-        .width = 0,
-        .height = 0,
-        .channels = 0
-      };
+      //
+      TensorView<const float> output_view{.data = out_lock.second,
+                                          .height = dims[1],
+                                          .width = dims[2],
+                                          .channels = dims[3]};
 
       if (!pipeline::Postprocess(output_view, masks)) {
         return litert::Unexpected(litert::Status::kErrorRuntimeFailure);

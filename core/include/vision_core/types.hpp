@@ -7,16 +7,16 @@ namespace vision::core {
 
 struct ImageView {
   const uint8_t* data = nullptr;
-  int width = 0;
   int height = 0;
+  int width = 0;
   int channels = 0;
 };
 
 template <typename T>
 struct TensorView {
   const T* data = nullptr;
-  int width = 0;
   int height = 0;
+  int width = 0;
   int channels = 0;
 
   //
@@ -28,8 +28,8 @@ struct TensorView {
 
 struct SegmentationMask {
   std::vector<uint8_t> data;
-  int width = 0;
   int height = 0;
+  int width = 0;
 };
 
 }  // namespace vision::core
