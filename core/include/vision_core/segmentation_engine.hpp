@@ -22,7 +22,7 @@ class SegmentationEngine {
  private:
   struct Impl;
   explicit SegmentationEngine(std::unique_ptr<Impl> impl);
-  
+
   std::unique_ptr<Impl> impl_;
 };
 

@@ -11,14 +11,15 @@
 
 namespace vision::core {
 
-struct Impl {
+struct SegmentationEngine::Impl {
   litert::Environment env;
   litert::CompiledModel compiled_model;
-  std::vector<TensorBuffer> input_buffers;
-  std::vector<TensorBuffer> output_buffers;
+  std::vector<litert::TensorBuffer> input_buffers;
+  std::vector<litert::TensorBuffer> output_buffers;
 
   //
-  static litert::Expected<Impl> Create() {
+  static litert::Expected<std::unique_ptr<Impl>> Create(
+      const std::string& model_path) {
     LITERT_ASSIGN_OR_RETURN(auto env, litert::Environment::Create({}));
 
     LITERT_ASSIGN_OR_RETURN(auto options, litert::Options::Create());
@@ -30,8 +31,9 @@ struct Impl {
     LITERT_ASSIGN_OR_RETURN(auto inputs, model.CreateInputBuffers());
     LITERT_ASSIGN_OR_RETURN(auto outputs, model.CreateOutputBuffers());
 
-    return Impl{std::move(env), std::move(model), std::move(inputs),
-                std::move(outputs)};
+    return std::unique_ptr<Impl>(new Impl{std::move(env), std::move(model),
+                                          std::move(inputs),
+                                          std::move(outputs)});
   }
 };
 
@@ -42,7 +44,7 @@ SegmentationEngine::SegmentationEngine(std::unique_ptr<Impl> impl)
 //
 std::unique_ptr<SegmentationEngine> SegmentationEngine::Create(
     const std::string& model_path) {
-  auto impl_res = Impl::Create();
+  auto impl_res = Impl::Create(model_path);
   if (!impl_res) {
     return nullptr;
   }
