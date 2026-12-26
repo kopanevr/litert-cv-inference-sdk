@@ -14,13 +14,14 @@ struct ImageView {
 
 template <typename T>
 struct TensorView {
-  const T* data = nullptr;
+  T* data = nullptr;
   int height = 0;
   int width = 0;
   int channels = 0;
 
   //
   size_t size() const {
+    if (height <= 0 || width <= 0 || channels <= 0) return 0;
     return static_cast<size_t>(width) * static_cast<size_t>(height) *
            static_cast<size_t>(channels);
   }

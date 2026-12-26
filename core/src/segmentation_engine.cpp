@@ -22,7 +22,8 @@ struct SegmentationEngine::Impl {
   //
   static litert::Expected<std::unique_ptr<Impl>> Create(
       const std::string& model_path) {
-    LITERT_ASSIGN_OR_RETURN(auto env, litert::Environment::Create(litert::EnvironmentOptions{{}}));
+    LITERT_ASSIGN_OR_RETURN(
+        auto env, litert::Environment::Create(litert::EnvironmentOptions{{}}));
 
     LITERT_ASSIGN_OR_RETURN(auto options, litert::Options::Create());
     options.SetHardwareAccelerators(litert::HwAccelerators::kCpu);
