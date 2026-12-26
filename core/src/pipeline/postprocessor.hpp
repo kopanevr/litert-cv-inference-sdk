@@ -8,6 +8,6 @@ namespace vision::core::pipeline {
 
 //
 bool Postprocess(const TensorView<const float>& output,
-                 std::vector<SegmentationMask>& out_mask);
+                 SegmentationMask& mask);
 
 }  // namespace vision::core::pipeline

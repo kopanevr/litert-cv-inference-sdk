@@ -13,6 +13,10 @@
 
 namespace vision::core {
 
+namespace {
+constexpr size_t kExpectedTensorRank = 4;
+}
+
 struct SegmentationEngine::Impl {
   litert::Environment env;
   litert::CompiledModel compiled_model;
@@ -52,7 +56,7 @@ struct SegmentationEngine::Impl {
     // 1.
     LITERT_ASSIGN_OR_RETURN(const auto in_type, input_buffers[0].TensorType());
     const auto& in_dims = in_type.Layout().Dimensions();
-    if (in_dims.size() != 4) {
+    if (in_dims.size() != kExpectedTensorRank) {
       return litert::Unexpected(litert::Status::kErrorInvalidArgument);
     }
 
@@ -79,11 +83,11 @@ struct SegmentationEngine::Impl {
     LITERT_ASSIGN_OR_RETURN(const auto out_type,
                             output_buffers[0].TensorType());
     const auto& out_dims = out_type.Layout().Dimensions();
-    if (out_dims.size() != 4) {
+    if (out_dims.size() != kExpectedTensorRank) {
       return litert::Unexpected(litert::Status::kErrorInvalidArgument);
     }
 
-    std::vector<SegmentationMask> masks;
+    SegmentationMask mask;
     {
       LITERT_ASSIGN_OR_RETURN(
           auto out_lock,
@@ -97,16 +101,16 @@ struct SegmentationEngine::Impl {
           .width = static_cast<int>(out_dims[2]),
           .channels = static_cast<int>(out_dims[3])};
 
-      if (!pipeline::Postprocess(output_view, masks)) {
+      if (!pipeline::Postprocess(output_view, mask)) {
         return litert::Unexpected(litert::Status::kErrorRuntimeFailure);
       }
     }
 
     // 4.
-    if (masks.empty()) {
+    if (mask.data.empty()) {
       return litert::Unexpected(litert::Status::kErrorRuntimeFailure);
     }
-    output = std::move(masks[0]);
+    output = std::move(mask);
 
     return {};
   }
