@@ -13,6 +13,7 @@ target_include_directories(cv_inference_core
     "${CMAKE_CURRENT_SOURCE_DIR}/include"
   PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/src"
+  SYSTEM PRIVATE
     "${LITERT_CC_SDK_DIR}"
     "${LITERT_SDK_BUILD_DIR}"
     "${CMAKE_BINARY_DIR}/include")
