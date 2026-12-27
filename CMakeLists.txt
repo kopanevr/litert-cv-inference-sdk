@@ -14,3 +14,8 @@ configure_file(
 if (ANDROID)
   add_subdirectory(${CMAKE_SOURCE_DIR}/bindings/jni)
 endif()
+
+if (NOT ANDROID)
+  enable_testing()
+  add_subdirectory(${CMAKE_SOURCE_DIR}/tests)
+endif()
