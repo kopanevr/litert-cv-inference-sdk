@@ -14,5 +14,9 @@ target_link_libraries(cv_core_test
     cv_inference_core
     GTest::gtest_main)
 
+target_compile_definitions(cv_core_test
+  PRIVATE
+    TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/assets")
+
 include(GoogleTest)
 gtest_discover_tests(cv_core_test)
