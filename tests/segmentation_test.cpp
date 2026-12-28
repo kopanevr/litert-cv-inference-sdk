@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 
+#include <filesystem>
 #include <memory>
 
 #include "vision_core/segmentation_engine.hpp"
@@ -20,7 +21,14 @@ namespace testing {
   class SegmentationEngineTest : public ::testing::Test {
     protected:
       static void SetUpTestSuite() {
-        engine_ = SegmentationEngine::Create(TEST_DATA_DIR + "");
+        const auto model_path = std::filesystem::path(TEST_DATA_DIR) / ".tflite";
+
+        std::error_code ec;
+        ASSERT_TRUE(std::filesystem::exists(model_path, ec));
+        ASSERT_TRUE(std::filesystem::is_regular_file(model_path, ec));
+
+        engine_ = SegmentationEngine::Create(model_path.string());
+        ASSERT_NE(engine_, nullptr);
       }
 
       static void TearDownTestSuite() {
