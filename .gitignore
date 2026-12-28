@@ -1,5 +1,6 @@
 build
 models
+tests/assets
 third_party
 
 .clang-format
