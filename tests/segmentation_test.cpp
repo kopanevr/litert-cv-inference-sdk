@@ -21,11 +21,14 @@ TEST(SegmentationEngineFactoryTest, ReturnsNullptrWhenPathIsEmpty) {
 class SegmentationEngineTest : public ::testing::Test {
  protected:
   static void SetUpTestSuite() {
-    const auto model_path = std::filesystem::path(TEST_DATA_DIR) / std::filesystem::path(SEGMENTATION_MODEL_NAME);
+    const auto model_path = std::filesystem::path(TEST_DATA_DIR) /
+                            std::filesystem::path(SEGMENTATION_MODEL_NAME);
 
     std::error_code ec;
-    ASSERT_TRUE(std::filesystem::exists(model_path, ec)) << "\nError: " << ec.message();
-    ASSERT_TRUE(std::filesystem::is_regular_file(model_path, ec)) << "\nError: " << ec.message();
+    ASSERT_TRUE(std::filesystem::exists(model_path, ec))
+        << "\nError: " << ec.message();
+    ASSERT_TRUE(std::filesystem::is_regular_file(model_path, ec))
+        << "\nError: " << ec.message();
 
     engine_ = SegmentationEngine::Create(model_path.string());
     ASSERT_NE(engine_, nullptr);
