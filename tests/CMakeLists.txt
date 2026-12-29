@@ -1,4 +1,4 @@
-set(SEGMENTATION_MODEL_NAME "selfie_multiclass_256x256.tflite")
+set(SEGMENTATION_MODEL_NAME "selfie_multiclass_256x256_dynamic_wi8_afp32.tflite")
 set(TEST_DATA_DIR "${CMAKE_CURRENT_SOURCE_DIR}/assets")
 
 configure_file(

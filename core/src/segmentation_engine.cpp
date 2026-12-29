@@ -46,7 +46,7 @@ struct SegmentationEngine::Impl {
   //
   litert::Expected<void> RunPipeline(const ImageView& input,
                                      SegmentationMask& output) {
-    if (!input.data || input.width <= 0 || input.height <= 0) {
+    if (!input.data || input.height <= 0 || input.width <= 0) {
       return litert::Unexpected(litert::Status::kErrorInvalidArgument);
     }
     if (input_buffers.empty() || output_buffers.empty()) {

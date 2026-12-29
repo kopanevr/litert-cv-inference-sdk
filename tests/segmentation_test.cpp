@@ -41,11 +41,29 @@ class SegmentationEngineTest : public ::testing::Test {
   inline static std::unique_ptr<SegmentationEngine> engine_;
 };
 
-TEST_F(SegmentationEngineTest, FailsOnNullImageData) {
-  ImageView invalid_input{.data = nullptr};
+TEST_F(SegmentationEngineTest, FailsOnInvalidArguments) {
+  constexpr int kValidDimension = 256;
+  uint8_t dummy_pixel = 0;
   SegmentationMask output;
 
+  // 1.
+  ImageView invalid_input{.data = nullptr, .height = kValidDimension, .width = kValidDimension};
   EXPECT_FALSE(engine_->Process(invalid_input, output));
+  EXPECT_TRUE(output.data.empty());
+
+  // 2.
+  ImageView invalid_height_width{.data = &dummy_pixel, .height = 0, .width = 0};
+  EXPECT_FALSE(engine_->Process(invalid_height_width, output));
+  EXPECT_TRUE(output.data.empty());
+
+  // 3.
+  ImageView invalid_height{.data = &dummy_pixel, .height = 0, .width = kValidDimension};
+  EXPECT_FALSE(engine_->Process(invalid_height, output));
+  EXPECT_TRUE(output.data.empty());
+
+  // 4.
+  ImageView invalid_width{.data = &dummy_pixel, .height = kValidDimension, .width = 0};
+  EXPECT_FALSE(engine_->Process(invalid_width, output));
   EXPECT_TRUE(output.data.empty());
 }
 
